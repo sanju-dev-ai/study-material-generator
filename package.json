@@ -1,0 +1,16 @@
+{
+  "name": "ai-study-generator",
+  "version": "1.0.0",
+  "description": "AI Study Material Generator with PDF and Image support",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "multer": "^1.4.5-lts.1",
+    "pdf-parse": "^1.1.1",
+    "tesseract.js": "^5.1.1"
+  }
+}

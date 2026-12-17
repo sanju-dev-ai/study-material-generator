@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyBuddy AI Workspace</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo">📚 StudyBuddy AI</div>
+      <nav class="nav-menu">
+        <a href="#" class="nav-item active">New Workspace</a>
+        <a href="#" class="nav-item">My Library</a>
+        <a href="#" class="nav-item">Settings</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="header">
+        <h1>Study Material Generator</h1>
+        <p>Master any subject in 4 logical steps. Upload your notes or just type a topic.</p>
+      </header>
+
+      <!-- Input Section -->
+      <section class="card input-section">
+        <form id="study-form">
+          <div class="form-group">
+            <label for="subject">What do you want to study?</label>
+            <input type="text" id="subject" name="subject" placeholder="e.g., Photosynthesis, The French Revolution, Machine Learning" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="referenceFile">Upload Reference Material (Optional PDF or Image)</label>
+            <div class="file-upload-wrapper">
+              <input type="file" id="referenceFile" name="referenceFile" accept=".pdf, image/png, image/jpeg, image/jpg">
+              <span id="file-name">No file selected</span>
+            </div>
+            <small class="helper-text">We'll read your PDF or scan your image to customize your study plan.</small>
+          </div>
+
+          <button type="submit" id="generate-btn" class="btn-primary">Generate Study Plan</button>
+        </form>
+        <div id="error-banner" class="banner error hidden"></div>
+        
+        <!-- Loading State -->
+        <div id="loading-state" class="hidden">
+          <div class="spinner"></div>
+          <p>Processing files and generating 4-step study chains...</p>
+        </div>
+      </section>
+
+      <!-- Results Workspace -->
+      <section id="results-section" class="card results-section hidden">
+        <div class="tabs">
+          <button class="tab-btn active" data-target="chain1">1. Subtopics</button>
+          <button class="tab-btn" data-target="chain2">2. Explanations</button>
+          <button class="tab-btn" data-target="chain3">3. MCQs</button>
+          <button class="tab-btn" data-target="chain4">4. Revision Sheet</button>
+        </div>
+
+        <div class="tab-content-container">
+          <div id="chain1" class="tab-content active"></div>
+          <div id="chain2" class="tab-content"></div>
+          <div id="chain3" class="tab-content"></div>
+          <div id="chain4" class="tab-content"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
